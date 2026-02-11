@@ -11,11 +11,13 @@ import {
   Boxes,
   History,
   LogOut,
+  Home,
 } from "lucide-react";
 import { useState } from "react";
 
 const navItems = [
   { path: "/", label: "Dashboard", icon: BarChart3 },
+  { path: "/admin/homepage", label: "Homepage Config", icon: Home },
   { path: "/admin/products", label: "Products", icon: Package },
   { path: "/admin/stock", label: "Stock", icon: Boxes },
   { path: "/orders", label: "Orders", icon: ShoppingCart },

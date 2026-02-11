@@ -14,6 +14,7 @@ export interface Product {
   id: string;
   name: string;
   sku: string;
+  slug: string;
   description: string;
   shortDescription: string;
   category: string;

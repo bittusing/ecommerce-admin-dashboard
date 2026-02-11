@@ -26,6 +26,7 @@ import AddProduct from "./pages/admin/AddProduct";
 import UserOrderHistory from "./pages/admin/UserOrderHistory";
 import OrderTracking from "./pages/admin/OrderTracking";
 import StockManagement from "./pages/admin/StockManagement";
+import HomepageConfig from "./pages/admin/HomepageConfig";
 
 const queryClient = new QueryClient();
 
@@ -145,6 +146,14 @@ const App = () => (
             element={
               <ProtectedRoute>
                 <OrderTracking />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/homepage"
+            element={
+              <ProtectedRoute>
+                <HomepageConfig />
               </ProtectedRoute>
             }
           />

@@ -1,192 +1,94 @@
 import { AdminLayout } from "@/components/AdminLayout";
-import { Save, Globe, Zap, Bell } from "lucide-react";
+import { Globe, Mail, Share2, FileText, Menu as MenuIcon, Save } from "lucide-react";
+import { useState } from "react";
+import GeneralSettings from "@/components/settings/GeneralSettings";
+import EmailSettings from "@/components/settings/EmailSettings";
+import SocialSettings from "@/components/settings/SocialSettings";
+import PagesSettings from "@/components/settings/PagesSettings";
+import MenuSettings from "@/components/settings/MenuSettings";
 
 export default function Settings() {
+  const [activeTab, setActiveTab] = useState<'general' | 'email' | 'social' | 'pages' | 'menu'>('general');
+  const [saveSuccess, setSaveSuccess] = useState(false);
+
+  const handleSave = () => {
+    setSaveSuccess(true);
+    setTimeout(() => setSaveSuccess(false), 2000);
+  };
+
+  const tabs = [
+    { id: 'general', label: 'General', icon: Globe },
+    { id: 'email', label: 'Email & Notifications', icon: Mail },
+    { id: 'social', label: 'Social Media', icon: Share2 },
+    { id: 'pages', label: 'Pages', icon: FileText },
+    { id: 'menu', label: 'Menu & Navigation', icon: MenuIcon },
+  ];
+
   return (
     <AdminLayout>
       <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
         {/* Header */}
-        <div className="border-b border-border bg-card px-6 py-8 lg:px-8">
-          <div className="mx-auto max-w-3xl">
-            <h1 className="text-3xl font-bold text-foreground mb-2">
-              Settings
-            </h1>
-            <p className="text-muted-foreground">
-              Configure your store and application preferences
-            </p>
+        <div className="border-b border-border bg-card px-6 py-6 lg:px-8 sticky top-0 z-10">
+          <div className="mx-auto max-w-full">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-2xl font-bold text-foreground mb-1">
+                  Settings
+                </h1>
+                <p className="text-sm text-muted-foreground">
+                  Configure your website and application settings
+                </p>
+              </div>
+              <button
+                onClick={handleSave}
+                className="inline-flex items-center gap-2 px-6 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors"
+              >
+                <Save className="h-4 w-4" />
+                Save All Changes
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Main Content */}
-        <div className="mx-auto max-w-3xl px-4 py-8 lg:px-8 lg:py-12">
-          {/* Store Settings */}
-          <div className="admin-card p-6 mb-6">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 bg-blue-100 dark:bg-blue-950 rounded-lg">
-                <Globe className="h-5 w-5 text-blue-600" />
-              </div>
-              <h2 className="text-lg font-semibold text-foreground">
-                Store Settings
-              </h2>
-            </div>
-            <form className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Store Name
-                </label>
-                <input
-                  type="text"
-                  defaultValue="My E-Commerce Store"
-                  className="w-full rounded-lg border border-border bg-background px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Store URL
-                </label>
-                <input
-                  type="text"
-                  defaultValue="https://mystore.com"
-                  className="w-full rounded-lg border border-border bg-background px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Admin Email
-                </label>
-                <input
-                  type="email"
-                  defaultValue="admin@mystore.com"
-                  className="w-full rounded-lg border border-border bg-background px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Currency
-                </label>
-                <select className="w-full rounded-lg border border-border bg-background px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
-                  <option>USD - United States Dollar</option>
-                  <option>EUR - Euro</option>
-                  <option>GBP - British Pound</option>
-                  <option>INR - Indian Rupee</option>
-                </select>
-              </div>
-            </form>
+        {/* Success Message */}
+        {saveSuccess && (
+          <div className="bg-green-100 border-b border-green-200 px-6 py-3 text-green-800 dark:bg-green-900/30 dark:border-green-800 dark:text-green-200">
+            <p className="font-medium text-center">✓ Settings saved successfully!</p>
           </div>
+        )}
 
-          {/* SEO Settings */}
-          <div className="admin-card p-6 mb-6">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 bg-purple-100 dark:bg-purple-950 rounded-lg">
-                <Zap className="h-5 w-5 text-purple-600" />
-              </div>
-              <h2 className="text-lg font-semibold text-foreground">
-                SEO Settings
-              </h2>
-            </div>
-            <form className="space-y-6">
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Meta Title
-                </label>
-                <input
-                  type="text"
-                  defaultValue="My E-Commerce Store - Buy Quality Products"
-                  className="w-full rounded-lg border border-border bg-background px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                />
-                <p className="text-xs text-muted-foreground mt-1">
-                  Recommended: 50-60 characters
-                </p>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Meta Description
-                </label>
-                <textarea
-                  defaultValue="Shop the best products at great prices. Free shipping on orders over $50."
-                  rows={3}
-                  className="w-full rounded-lg border border-border bg-background px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary resize-none"
-                />
-                <p className="text-xs text-muted-foreground mt-1">
-                  Recommended: 150-160 characters
-                </p>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
-                  Meta Keywords
-                </label>
-                <input
-                  type="text"
-                  defaultValue="e-commerce, shop, products, quality, affordable"
-                  className="w-full rounded-lg border border-border bg-background px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                />
-              </div>
-            </form>
-          </div>
-
-          {/* Notification Settings */}
-          <div className="admin-card p-6 mb-6">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-2 bg-orange-100 dark:bg-orange-950 rounded-lg">
-                <Bell className="h-5 w-5 text-orange-600" />
-              </div>
-              <h2 className="text-lg font-semibold text-foreground">
-                Notification Settings
-              </h2>
-            </div>
-            <div className="space-y-4">
-              <label className="flex items-center gap-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  defaultChecked
-                  className="w-4 h-4 rounded border-border cursor-pointer"
-                />
-                <div>
-                  <p className="text-sm font-medium text-foreground">
-                    Email on New Orders
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Receive email notifications when new orders are placed
-                  </p>
-                </div>
-              </label>
-              <label className="flex items-center gap-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  defaultChecked
-                  className="w-4 h-4 rounded border-border cursor-pointer"
-                />
-                <div>
-                  <p className="text-sm font-medium text-foreground">
-                    Email on Low Stock
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Get notified when product stock runs low
-                  </p>
-                </div>
-              </label>
-              <label className="flex items-center gap-3 cursor-pointer">
-                <input
-                  type="checkbox"
-                  className="w-4 h-4 rounded border-border cursor-pointer"
-                />
-                <div>
-                  <p className="text-sm font-medium text-foreground">
-                    Email on New Reviews
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    Receive notifications for new customer reviews
-                  </p>
-                </div>
-              </label>
+        {/* Tabs */}
+        <div className="border-b border-border bg-card/50 sticky top-[88px] z-10">
+          <div className="mx-auto max-w-full px-6 lg:px-8">
+            <div className="flex gap-1 overflow-x-auto">
+              {tabs.map((tab) => {
+                const Icon = tab.icon;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id as any)}
+                    className={`flex items-center gap-2 px-6 py-4 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
+                      activeTab === tab.id
+                        ? 'border-primary text-primary'
+                        : 'border-transparent text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    {tab.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
+        </div>
 
-          {/* Save Button */}
-          <button className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors">
-            <Save className="h-4 w-4" />
-            Save Settings
-          </button>
+        {/* Content */}
+        <div className="mx-auto max-w-full px-6 py-8 lg:px-8">
+          {activeTab === 'general' && <GeneralSettings />}
+          {activeTab === 'email' && <EmailSettings />}
+          {activeTab === 'social' && <SocialSettings />}
+          {activeTab === 'pages' && <PagesSettings />}
+          {activeTab === 'menu' && <MenuSettings />}
         </div>
       </div>
     </AdminLayout>
