@@ -1,14 +1,13 @@
 import { AdminLayout } from "@/components/AdminLayout";
-import { Globe, Mail, Share2, FileText, Menu as MenuIcon, Save } from "lucide-react";
+import { Globe, Mail, Share2, Menu as MenuIcon, Save } from "lucide-react";
 import { useState } from "react";
 import GeneralSettings from "@/components/settings/GeneralSettings";
 import EmailSettings from "@/components/settings/EmailSettings";
 import SocialSettings from "@/components/settings/SocialSettings";
-import PagesSettings from "@/components/settings/PagesSettings";
 import MenuSettings from "@/components/settings/MenuSettings";
 
 export default function Settings() {
-  const [activeTab, setActiveTab] = useState<'general' | 'email' | 'social' | 'pages' | 'menu'>('general');
+  const [activeTab, setActiveTab] = useState<'general' | 'email' | 'social' | 'menu'>('general');
   const [saveSuccess, setSaveSuccess] = useState(false);
 
   const handleSave = () => {
@@ -20,7 +19,6 @@ export default function Settings() {
     { id: 'general', label: 'General', icon: Globe },
     { id: 'email', label: 'Email & Notifications', icon: Mail },
     { id: 'social', label: 'Social Media', icon: Share2 },
-    { id: 'pages', label: 'Pages', icon: FileText },
     { id: 'menu', label: 'Menu & Navigation', icon: MenuIcon },
   ];
 
@@ -87,7 +85,6 @@ export default function Settings() {
           {activeTab === 'general' && <GeneralSettings />}
           {activeTab === 'email' && <EmailSettings />}
           {activeTab === 'social' && <SocialSettings />}
-          {activeTab === 'pages' && <PagesSettings />}
           {activeTab === 'menu' && <MenuSettings />}
         </div>
       </div>

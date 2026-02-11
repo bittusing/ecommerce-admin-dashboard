@@ -27,6 +27,8 @@ import UserOrderHistory from "./pages/admin/UserOrderHistory";
 import OrderTracking from "./pages/admin/OrderTracking";
 import StockManagement from "./pages/admin/StockManagement";
 import HomepageConfig from "./pages/admin/HomepageConfig";
+import CategoryManagement from "./pages/admin/CategoryManagement";
+import PageBuilder from "./pages/admin/PageBuilder";
 
 const queryClient = new QueryClient();
 
@@ -154,6 +156,22 @@ const App = () => (
             element={
               <ProtectedRoute>
                 <HomepageConfig />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/categories"
+            element={
+              <ProtectedRoute>
+                <CategoryManagement />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/pages"
+            element={
+              <ProtectedRoute>
+                <PageBuilder />
               </ProtectedRoute>
             }
           />

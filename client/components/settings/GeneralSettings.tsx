@@ -1,4 +1,4 @@
-import { Globe, Upload, Image as ImageIcon } from "lucide-react";
+import { Globe, Upload, Image as ImageIcon, Mail } from "lucide-react";
 import { useState } from "react";
 
 export default function GeneralSettings() {
